@@ -14,7 +14,7 @@ npm run dev:host     # Same as dev, exposed on LAN
 npm run dev:hosted   # Dev against HOSTED Supabase (fnox exec -- vite — requires age key)
 npm run build        # TypeScript compile + Vite build (fnox exec -- for hosted build)
 npm run lint         # ESLint
-npm run typecheck    # TypeScript check (tsc --noEmit)
+npm run typecheck    # TypeScript check of app and tests (tsc -b --noEmit, then tests/tsconfig.json)
 npm run check:bundle # Assert prod bundle has no react-query-devtools (run after build)
 npm test             # Vitest unit tests (watch mode)
 npm run test:seed    # Manually seed the test user (rarely needed — globalSetup does this)
@@ -41,7 +41,7 @@ Secrets live in `fnox.toml` at the project root, age-encrypted against two recip
 
 **Which scripts use fnox:**
 
-- `npm run dev` and `dev:host` are **local-by-default** — plain `vite --mode test`, no fnox. Vite reads `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` from `.env.test` (see below) and hits a local Supabase stack. Default because most iteration is against local Postgres.
+- `npm run dev` and `dev:host` are **local-by-default** — `scripts/dev.mjs` runs `vite --mode test`, no fnox. Vite reads `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` from `.env.test` (see below) and hits a local Supabase stack. Default because most iteration is against local Postgres.
 - `npm run dev:hosted` is the **hosted fallback** — `fnox exec -- vite`. Use when you need real prod data or to reproduce a hosted-only bug.
 - `npm run build` and `preview` still wrap `fnox exec --` so prod bundles/preview inherit real credentials.
 
